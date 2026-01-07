@@ -1,0 +1,73 @@
+// 1-2-x theory
+    private final static int[][][] theory = {
+        {{0, 1, -1}, 
+        {0, 2, -1}, 
+        {-100, -100, -1}},
+
+        {{-100, -100, -1}, 
+        {0, 2, -1}, 
+        {0, 1, -1}},
+
+        {{-1, -1, -1}, 
+        {1, 2, -100}, 
+        {0, 0, -100}},
+
+        {{-1, -1, -1}, 
+        {-100, 2, 1}, 
+        {-100, 0, 0}},
+
+        {{-100, 0, 0}, 
+        {-100, 2, 1}, 
+        {-1, -1, -1}},
+
+        {{0, 0, -100}, 
+        {1, 2, -100}, 
+        {-1, -1, -1}},
+
+
+        {{-1, 1, 0}, 
+        {-1, 2, 0}, 
+        {-1, -100, -100}},
+
+        {{-1, -100, -100}, 
+        {-1, 2, 0}, 
+        {-1, 1, 0}},
+    };
+
+    // Checks if a cord grid looks like a theory grid
+    public static boolean theoryMineChecker(int x, int y, int grid) {
+        for (int x1 = 0; x1 <= 2; x1++) {
+            for (int y1 = 0; y1 <= 2; y1++) {
+                if (theory[grid][x1][y1] == -100 && board[y + y1][x + x1] == -1) {
+                    return false;
+                }
+                else if (theory[grid][x1][y1] != board[y + y1][x + x1]) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+    
+
+    public static void placeTheoryMines() {
+        for (int x = 0; x < board[0].length - 2; x++) {
+            for (int y = 0; y < board.length - 2; y++) {
+                for (int i = 0; i < 8; i++) {
+                    if (ThinkBoard.theoryMineChecker(x, y, i)) {
+                        switch (i) { // Assigns correct cell a mine if theory is valid
+                            case 0 -> board[y + 2][x + 2] = -2;
+                            case 1 -> board[y][x + 2] = -2;
+                            case 2 -> board[y][x + 2] = -2;
+                            case 3 -> board[y][x] = -2;
+                            case 4 -> board[y + 2][x] = -2;
+                            case 5 -> board[y + 2][x + 2] = -2;
+                            case 6 -> board[y + 2][x] = -2;
+                            case 7 -> board[y][x] = -2;
+                        }
+                    }
+                }
+            }
+        }
+    } 
